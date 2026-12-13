@@ -63,7 +63,7 @@ The fastest way to get started is deploying with [Medusa Cloud](https://cloud.me
 
 ### Local Installation
 
-> **Prerequisites:
+> **Prerequisites:**
 >
 > - [Node.js](https://nodejs.org/) v20+
 > - [PostgreSQL](https://www.postgresql.org/) v15+
@@ -86,7 +86,7 @@ cp apps/backend/.env.template apps/backend/.env
 3. Set the database URL in `apps/backend/.env`:
 
 ```bash
-# Replace with actual database URL, make sure the database exists.
+# Replace this URL with your database URL and make sure the database exists.
 DATABASE_URL=postgres://postgres:@localhost:5432/medusa-dtc-starter
 ```
 
