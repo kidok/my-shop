@@ -63,7 +63,7 @@ The fastest way to get started is deploying with [Medusa Cloud](https://cloud.me
 
 ### Local Installation
 
-> **Prerequisites:
+> **Prerequisites:**
 >
 > - [Node.js](https://nodejs.org/) v20+
 > - [PostgreSQL](https://www.postgresql.org/) v15+
