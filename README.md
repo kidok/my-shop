@@ -125,7 +125,7 @@ cp apps/storefront/.env.template apps/storefront/.env.local
 NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY=pk_6c3...
 ```
 
-10.  Start storefront:
+10. Start the storefront:
 
 ```bash
 cd apps/storefront
