@@ -77,7 +77,7 @@ cd dtc-starter
 pnpm install
 ```
 
-2. Set up environment variables for the backend:
+2. From the repository root, copy the backend environment template:
 
 ```bash
 cp apps/backend/.env.template apps/backend/.env
