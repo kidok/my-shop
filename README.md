@@ -63,6 +63,8 @@ The fastest way to get started is deploying with [Medusa Cloud](https://cloud.me
 
 ### Local Installation
 
+For this repository's package manager and development commands, see [AGENTS.md](./AGENTS.md).
+
 > **Prerequisites:**
 >
 > - [Node.js](https://nodejs.org/) v20+
