@@ -111,7 +111,7 @@ cd apps/backend
 pnpm dev
 ```
 
-7. Open the admin dashboard at `localhost:9000/app` and log in. Retrieve your publishable API key at Settings > Publishable API key.
+7. Open the [local admin dashboard](http://localhost:9000/app) and log in. Retrieve your publishable API key at Settings > Publishable API key.
 
 8. Set up environment variables for the storefront:
 
