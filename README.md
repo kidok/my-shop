@@ -132,7 +132,7 @@ cd apps/storefront
 pnpm dev
 ```
 
-The storefront runs on `http://localhost:8000`.
+The storefront runs at [http://localhost:8000](http://localhost:8000).
 
 You can also run the following command from the root to start both backend and storefront:
 
