@@ -38,16 +38,15 @@ jobs:
       - name: Forward GitHub PR event to Factory
         shell: bash
         env:
-          FACTORY_WEBHOOK_URL: ${{ vars.FACTORY_WEBHOOK_URL }}
-          FACTORY_WEBHOOK_SECRET: ${{ secrets.FACTORY_WEBHOOK_SECRET }}
+          FACTORY_WEBHOOK_URL: ${{ secrets.FACTORY_WEBHOOK_URL }}
         run: |
-          if [[ -z "$FACTORY_WEBHOOK_URL" || -z "$FACTORY_WEBHOOK_SECRET" ]]; then
-            echo "::error::Set the FACTORY_WEBHOOK_URL Actions variable and FACTORY_WEBHOOK_SECRET Actions secret."
+          if [[ -z "$FACTORY_WEBHOOK_URL" ]]; then
+            echo "::error::Set the FACTORY_WEBHOOK_URL Actions secret to the full Factory webhook URL with its secret."
             exit 1
           fi
 
-          status="$(
-            curl --silent --show-error \
+          if ! status="$(
+            curl --silent \
               --proto '=https' \
               --connect-timeout 10 \
               --max-time 30 \
@@ -55,10 +54,12 @@ jobs:
               --write-out '%{http_code}' \
               --header 'Content-Type: application/json' \
               --header 'X-GitHub-Event: pull_request' \
-              --header "X-Webhook-Secret: $FACTORY_WEBHOOK_SECRET" \
               --data-binary "@$GITHUB_EVENT_PATH" \
               --url "$FACTORY_WEBHOOK_URL"
-          )"
+          )"; then
+            echo "::error::Could not reach the Factory webhook over HTTPS."
+            exit 1
+          fi
 
           case "$status" in
             2??) echo "Factory accepted the webhook (HTTP $status)." ;;

@@ -158,7 +158,7 @@ The storefront is configured via environment variables in `apps/storefront/.env.
 
 [The GitHub Actions workflow](.github/workflows/factory-pr-webhook.yml) forwards GitHub's pull request JSON to Factory only for PRs targeting `main`, including fork PRs. It does not run any code from the PR.
 
-1. In **Settings → Secrets and variables → Actions**, set the `FACTORY_WEBHOOK_URL` repository variable to the [Factory automation webhook URL](https://docs.factory.com/automations/custom#webhook-url-and-secret) without the `?secret=...` query parameter. Set the `FACTORY_WEBHOOK_SECRET` repository secret to the webhook secret.
+1. In **Settings → Secrets and variables → Actions → Secrets**, create the `FACTORY_WEBHOOK_URL` repository secret using the complete [Factory **URL with secret**](https://docs.factory.com/automations/custom#webhook-url-and-secret), including the `?secret=...` query parameter. Do not store this URL as a repository variable.
 2. Merge the workflow into `main`, then disable the old direct Factory webhook in **Settings → Webhooks** so it no longer sends unfiltered or duplicate events.
 3. Open or update a PR targeting `main` and check the Actions run and the automation's **Events** feed.
 
