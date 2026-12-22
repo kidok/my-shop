@@ -1,0 +1,66 @@
+name: Notify Factory of pull requests
+
+# The relay needs a secret for fork PRs, so it runs without checking out PR code.
+on:
+  pull_request_target:
+    branches: [main]
+    # Actions defaults to three activity types; the direct pull_request webhook did not.
+    types:
+      - assigned
+      - unassigned
+      - labeled
+      - unlabeled
+      - opened
+      - edited
+      - closed
+      - reopened
+      - synchronize
+      - converted_to_draft
+      - locked
+      - unlocked
+      - enqueued
+      - dequeued
+      - milestoned
+      - demilestoned
+      - ready_for_review
+      - review_requested
+      - review_request_removed
+      - auto_merge_enabled
+      - auto_merge_disabled
+
+permissions: {}
+
+jobs:
+  notify-factory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Forward GitHub PR event to Factory
+        shell: bash
+        env:
+          FACTORY_WEBHOOK_URL: ${{ vars.FACTORY_WEBHOOK_URL }}
+          FACTORY_WEBHOOK_SECRET: ${{ secrets.FACTORY_WEBHOOK_SECRET }}
+        run: |
+          if [[ -z "$FACTORY_WEBHOOK_URL" || -z "$FACTORY_WEBHOOK_SECRET" ]]; then
+            echo "::error::Set the FACTORY_WEBHOOK_URL Actions variable and FACTORY_WEBHOOK_SECRET Actions secret."
+            exit 1
+          fi
+
+          status="$(
+            curl --silent --show-error \
+              --proto '=https' \
+              --connect-timeout 10 \
+              --max-time 30 \
+              --output /dev/null \
+              --write-out '%{http_code}' \
+              --header 'Content-Type: application/json' \
+              --header 'X-GitHub-Event: pull_request' \
+              --header "X-Webhook-Secret: $FACTORY_WEBHOOK_SECRET" \
+              --data-binary "@$GITHUB_EVENT_PATH" \
+              --url "$FACTORY_WEBHOOK_URL"
+          )"
+
+          case "$status" in
+            2??) echo "Factory accepted the webhook (HTTP $status)." ;;
+            *) echo "::error::Factory webhook returned HTTP $status."; exit 1 ;;
+          esac

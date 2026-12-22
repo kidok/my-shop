@@ -154,6 +154,14 @@ The storefront is configured via environment variables in `apps/storefront/.env.
 | `NEXT_PUBLIC_BASE_URL` | Base URL of the storefront | `https://localhost:8000` |
 | `NEXT_PUBLIC_STRIPE_KEY` | Stripe publishable key (optional) | — |
 
+## Factory PR webhook
+
+[The GitHub Actions workflow](.github/workflows/factory-pr-webhook.yml) forwards GitHub's pull request JSON to Factory only for PRs targeting `main`, including fork PRs. It does not run any code from the PR.
+
+1. In **Settings → Secrets and variables → Actions**, set the `FACTORY_WEBHOOK_URL` repository variable to the [Factory automation webhook URL](https://docs.factory.com/automations/custom#webhook-url-and-secret) without the `?secret=...` query parameter. Set the `FACTORY_WEBHOOK_SECRET` repository secret to the webhook secret.
+2. Merge the workflow into `main`, then disable the old direct Factory webhook in **Settings → Webhooks** so it no longer sends unfiltered or duplicate events.
+3. Open or update a PR targeting `main` and check the Actions run and the automation's **Events** feed.
+
 ## Resources
 
 - [Medusa Documentation](https://docs.medusajs.com)
