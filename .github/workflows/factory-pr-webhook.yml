@@ -4,29 +4,7 @@ name: Notify Factory of pull requests
 on:
   pull_request_target:
     branches: [main]
-    # Actions defaults to three activity types; the direct pull_request webhook did not.
-    types:
-      - assigned
-      - unassigned
-      - labeled
-      - unlabeled
-      - opened
-      - edited
-      - closed
-      - reopened
-      - synchronize
-      - converted_to_draft
-      - locked
-      - unlocked
-      - enqueued
-      - dequeued
-      - milestoned
-      - demilestoned
-      - ready_for_review
-      - review_requested
-      - review_request_removed
-      - auto_merge_enabled
-      - auto_merge_disabled
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions: {}
 
