@@ -134,11 +134,11 @@ pnpm dev
 
 The storefront runs at [http://localhost:8000](http://localhost:8000).
 
-You can also run the following command from the root to start both backend and storefront:
+This checkout uses npm. After configuring the apps you want to run, start them from the repository root:
 
-```bash
-pnpm dev
-```
+- `npm run dev`: Start both apps.
+- `npm run backend:dev`: Start only the Medusa backend.
+- `npm run storefront:dev`: Start only the storefront.
 
 ## Configuration
 
